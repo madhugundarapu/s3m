@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S3M.site - Modern Web Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!--Header / Navbar-->
+    <header class="navbar">
+        <div class="logo">
+            <span class="s">S</span><span class="three">3</span><span class="m">M</span>.site
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="signin" class="btn">Sign In</a></li>
+            </ul>
+        </nav>
+        <!-- Dark Mode Toggle -->
+         <button id="darkModeToggle" class="dark-mode-toggle">🌙</button>
+    </header>
+
+
+    <!--Hero Section-->
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to S3M.site</h1>
+            <p>Your modern platform for cloud, DevOps & AI solutions.</p>
+
+
+          <div class="search-box">
+            <input type="text" placeholder="Search services, blogs, tutorials...">
+            <button type="submit">🔍</button>
+        </div>  
+    </section>
+    
+
+    <!--Services Section-->
+    <section id="services" class="services">
+        <h2>Our Services</h2>
+        <div class="service-cards">
+            <div class="card">
+                <h3>Cloud Solutions</h3>
+                <p>We help businesses adopt AWS, Azure, and GCP with modern architectures.</p>
+            </div>
+            <div class="card">
+                <h3>DevOps</h3>
+                <p>Automated CI/CD pipelines, container orchestration, and monitoring solutions.</p>
+            </div>
+            <div class="card">
+                <h3>AI & ML</h3>
+                <p>Deploying smart AI models integrated with scalable cloud infrastructure.</p>
+            </div>
+        </div>
+    </section>
+
+    <!--Profile Section-->
+    <section id="profile" class="profile">
+        <h2>About S3M.site</h2>
+        <p>S3M.site is dedicated to providing cutting-edge cloud, DevOps, and AI solutions. Our team of experts is passionate about leveraging modern technologies to help businesses innovate and grow.</p>
+        <a href="#signin" class="btn">Sign In</a>
+    </section>
+
+
+    <!--Footer-->
+    <footer>
+        <p>@ 2025 S3M.site | Designed with ❤️ by Madhu</p>
+
+    </footer>
+
+
+    <!--Floating Chatbot-->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chat-header">
+            <h4>S3M Assistant 🤖</h4>
+            <button id="closeChatbot">✖</button>
+        </div>
+        <div class="chat-body" id="chatBody"
+            <div class="bot-msg">Hello! 👋 How can I help you today?</div>
+    </div>
+    <div class="chat-footer">
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button id="sendBtn">Send</button>
+    </div>
+</div>
+    <button class="chat-toggle" id="chatToggle">💬</button>
+
+
+    <!-- Scripts -->    
+    <script>
+        // Dark Mode Toggle
+        const toggleBtn = document.getElementById('darkModeToggle');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            toggleBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        });
+
+
+        // Chatbot Toggle
+        const chatToggle = document.getElementById('chatToggle');
+        const chatbot = document.getElementById('chatbot');
+        const closeChat = document.getElementById('closeChat');
+        ChatToggle.addEventListener('click', () => chatbot.style.display = "flex");
+        closeChat.addEventListener('click', () => chatbot.style.display = "none");
+
+
+        // Chatbot Interaction
+        const sendBtn = document.getElementById('sendBtn');
+        const chatBody = document.getElementById('chatBody');
+        const userInput = document.getElementById('userInput');
+
+
+        sendBtn.addEventListener('click' , () => {
+            let msg = userInput.value.trim();
+            if(msg) {
+                // user message
+                let userMsg = document.createElement('div');
+                userMsgDiv.classList.add('user-msg');
+                userMsgDiv.textContent = msg;
+                chatBody.appendChild(userMsgDiv);
+                userInput.value = '';
+
+                // Simple bot response
+                let botMsgDiv = document.createElement('div');
+                botMsgDiv.classList.add('bot-msg');
+                botMsgDiv.textContent = "I'm here to help! (This is a placeholder response.)";
+                chatBody.appendChild(botMsgDiv);
+
+
+                // Bot reply (simple demo)
+                let botMsg = document.createElement('div');
+                botMsg.classLitst.add('bot-msg');
+                if(msg.toLowerCase().includes('services')) {
+                    botMsg.textContent = "We offer top-noche Cloud, DevOps, and AI solutions";
+                } else if(msg.toLowerCase().includes("hello")) || msg.toLowerCase().includes("hi")) {
+                    botMsg.textContent = "Hi there! 👋 How are you doing today?";
+                } else if(msg.toLowerCase().includes('ai')) {
+                    botMsg.textContent ="Thanks for your message! Our team will get back to you.";
+                } 
+
+                chatBody.appendChild(botMsg);
+
+                chatBody.scrollTop = chatBody.scrollHeight;  //Auto-scroll
+                userInput.value ="";
+
+            }
+        })
+    </script>
+</body>
+</html>
